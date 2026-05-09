@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssetRise | Real Estate Growth Systems</title>
+  <meta name="description" content="AssetRise builds property lead systems that bring buyers consistently through premium websites, ads, SEO, content, and automation." />
+  <meta name="theme-color" content="#050609" />
+  <style>
+    :root{
+      --bg:#050609;
+      --panel:#101217;
+      --panel-dark:#151923;
+      --line:rgba(255,255,255,0.12);
+      --text:#f8fafc;
+      --muted:#a8b0bd;
+      --cyan:#00f0c8;
+      --lime:#b8ff6a;
+      --rose:#ff4f91;
+      --amber:#ffc857;
+      --shadow:0 26px 80px rgba(0,0,0,.42);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(0,240,200,.12), transparent 30%),
+        radial-gradient(circle at 100% 100%, rgba(255,79,145,.10), transparent 28%),
+        linear-gradient(180deg, #050609 0%, #050609 100%);
+      color:var(--text);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1180px, calc(100% - 32px)); margin:0 auto;}
+
+    .bg-orb{
+      position:fixed;
+      inset:auto;
+      pointer-events:none;
+      z-index:-2;
+      filter:blur(60px);
+      opacity:.22;
+      border-radius:50%;
+    }
+    .bg-orb.one{
+      width:420px;height:420px;
+      left:-120px;top:-120px;
+      background:radial-gradient(circle, rgba(0,240,200,.9), rgba(0,240,200,0) 65%);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .bg-orb.two{
+      width:520px;height:520px;
+      right:-180px;bottom:-140px;
+      background:radial-gradient(circle, rgba(255,79,145,.9), rgba(255,79,145,0) 65%);
+      animation: drift2 18s ease-in-out infinite alternate;
+    }
+    @keyframes drift{
+      from{transform:translate3d(0,0,0) scale(1)}
+      to{transform:translate3d(30px,20px,0) scale(1.08)}
+    }
+    @keyframes drift2{
+      from{transform:translate3d(0,0,0) scale(1)}
+      to{transform:translate3d(-20px,-10px,0) scale(1.06)}
+    }
+
+    .hero-canvas{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:-1;
+      opacity:.95;
+      pointer-events:none;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter: blur(18px);
+      background:rgba(5,6,9,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:16px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+      flex:0 0 auto;
+    }
+    .mark{
+      width:40px;height:40px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, var(--cyan), var(--lime));
+      color:#081012;
+      box-shadow:0 0 26px rgba(0,240,200,.16);
+      font-weight:900;
+    }
+    .brand-word{
+      display:flex;
+      flex-direction:column;
+      line-height:1.05;
+    }
+    .brand-word small{
+      color:var(--muted);
+      font-weight:600;
+      font-size:12px;
+      margin-top:2px;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:22px;
+      flex-wrap:wrap;
+    }
+    .nav-links a{
+      color:var(--muted);
+      font-size:14px;
+      font-weight:600;
+      transition:.2s ease;
+    }
+    .nav-links a:hover{color:var(--text)}
+    .nav-cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:11px 16px;
+      border-radius:999px;
+      background:linear-gradient(135deg, rgba(0,240,200,.18), rgba(184,255,106,.16));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:var(--shadow);
+      font-size:14px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .hero{
+      position:relative;
+      padding:86px 0 56px;
+      min-height:calc(100vh - 78px);
+      display:flex;
+      align-items:center;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.12fr .88fr;
+      gap:30px;
+      align-items:center;
+      width:100%;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.2px;
+      width:max-content;
+      backdrop-filter: blur(10px);
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--cyan);
+      box-shadow:0 0 0 0 rgba(0,240,200,.75);
+      animation:pulse 1.8s infinite;
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(0,240,200,.55)}
+      70%{box-shadow:0 0 0 14px rgba(0,240,200,0)}
+      100%{box-shadow:0 0 0 0 rgba(0,240,200,0)}
+    }
+    h1{
+      margin-top:20px;
+      font-size:clamp(44px, 6.8vw, 82px);
+      line-height:1.02;
+      letter-spacing:-.05em;
+      max-width:12ch;
+    }
+    .grad{
+      background:linear-gradient(135deg, var(--cyan), var(--lime), var(--rose), var(--amber));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hero p{
+      margin-top:20px;
+      max-width:680px;
+      color:var(--muted);
+      font-size:clamp(16px, 1.8vw, 19px);
+      line-height:1.75;
+    }
+    .actions{
+      margin-top:28px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      min-height:52px;
+      padding:0 20px;
+      border-radius:14px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      transition:.22s ease;
+      border:1px solid transparent;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      color:#071114;
+      background:linear-gradient(135deg, var(--cyan), var(--lime));
+      box-shadow:0 18px 40px rgba(0,240,200,.15);
+    }
+    .btn-secondary{
+      color:var(--text);
+      border-color:var(--line);
+      background:rgba(255,255,255,.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card{
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.11);
+      border-radius:28px;
+      background:linear-gradient(180deg, rgba(16,18,23,.88), rgba(21,25,35,.88));
+      box-shadow:var(--shadow);
+      padding:26px;
+      transform-style:preserve-3d;
+      animation: floatCard 7s ease-in-out infinite;
+    }
+    @keyframes floatCard{
+      0%,100%{transform:translateY(0) rotateX(0deg) rotateY(0deg)}
+      50%{transform:translateY(-10px) rotateX(3deg) rotateY(-4deg)}
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:
+        linear-gradient(135deg, rgba(0,240,200,.14), transparent 30%),
+        linear-gradient(315deg, rgba(255,79,145,.12), transparent 34%);
+      pointer-events:none;
+    }
+    .card-top{
+      position:relative;
+      z-index:1;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:16px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+    }
+    .pill strong{color:var(--text)}
+    .dash-grid{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .metric{
+      padding:20px;
+      min-height:132px;
+      border-radius:20px;
+      background:rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .metric b{
+      display:block;
+      font-size:34px;
+      line-height:1;
+      color:var(--cyan);
+      letter-spacing:-.04em;
+    }
+    .metric span{
+      display:block;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+    .bars{
+      margin-top:18px;
+      display:flex;
+      align-items:end;
+      gap:10px;
+      height:140px;
+      position:relative;
+      z-index:1;
+    }
+    .bar{
+      flex:1;
+      border-radius:10px 10px 0 0;
+      background:linear-gradient(180deg, rgba(0,240,200,.95), rgba(184,255,106,.14));
+      box-shadow:0 0 24px rgba(0,240,200,.13);
+      animation: rise 2.8s ease-in-out infinite alternate;
+    }
+    .bar:nth-child(1){height:36%}
+    .bar:nth-child(2){height:68%;animation-delay:.12s}
+    .bar:nth-child(3){height:48%;animation-delay:.24s}
+    .bar:nth-child(4){height:84%;animation-delay:.36s}
+    .bar:nth-child(5){height:58%;animation-delay:.48s}
+    @keyframes rise{
+      from{transform:scaleY(.82);opacity:.75}
+      to{transform:scaleY(1);opacity:1}
+    }
+
+    section{
+      padding:84px 0;
+    }
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:24px;
+      margin-bottom:28px;
+    }
+    .section-head h2{
+      font-size:clamp(30px, 4vw, 52px);
+      line-height:1.05;
+      letter-spacing:-.04em;
+    }
+    .section-head p{
+      max-width:620px;
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .panel{
+      padding:28px;
+      border-radius:26px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:var(--shadow);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+      gap:16px;
+    }
+    .card{
+      position:relative;
+      padding:22px;
+      border-radius:22px;
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      transition:.22s ease;
+    }
+    .card:hover{transform:translateY(-5px);border-color:rgba(0,240,200,.34)}
+    .card::after{
+      content:"";
+      position:absolute;
+      left:18px;right:18px;bottom:0;
+      height:3px;
+      border-radius:999px;
+      background:linear-gradient(90deg, var(--cyan), var(--lime), var(--rose));
+      opacity:.75;
+    }
+    .icon{
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      margin-bottom:16px;
+      color:#071114;
+      background:linear-gradient(135deg, var(--cyan), var(--lime));
+      font-weight:900;
+      box-shadow:0 16px 40px rgba(0,240,200,.12);
+    }
+    .card h3{
+      font-size:20px;
+      margin-bottom:10px;
+    }
+    .card p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+    .stat-box{
+      padding:26px;
+      border-radius:22px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:var(--shadow);
+    }
+    .stat{
+      font-size:clamp(38px, 5vw, 64px);
+      font-weight:800;
+      letter-spacing:-.05em;
+      color:var(--cyan);
+      line-height:1;
+    }
+    .stat-box p{
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .case-card{
+      min-height:220px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .case-card .result{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:12px;
+      color:var(--lime);
+      font-weight:800;
+    }
+
+    .process{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+    .step{
+      padding:22px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(255,255,255,.045);
+      box-shadow:var(--shadow);
+      min-height:200px;
+    }
+    .step .num{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:42px;height:42px;
+      border-radius:50%;
+      background:linear-gradient(135deg, var(--cyan), var(--rose));
+      color:#081012;
+      font-weight:900;
+      margin-bottom:16px;
+    }
+    .step h3{font-size:18px;margin-bottom:8px}
+    .step p{color:var(--muted);line-height:1.7;font-size:14px}
+
+    .testimonials{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+    .testimonial{
+      min-height:250px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .stars{color:var(--amber);letter-spacing:2px;font-size:14px;margin-bottom:14px}
+    blockquote{
+      color:#eef4ff;
+      line-height:1.8;
+      font-size:15px;
+    }
+    .author{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:18px;
+    }
+    .avatar{
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, var(--cyan), var(--lime));
+      color:#081012;
+      font-weight:900;
+      flex:0 0 auto;
+    }
+    .author b{display:block}
+    .author span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+    .founder{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .founder-card,.bio-card,.cta-card,.form-card{
+      padding:28px;
+      border-radius:26px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.09);
+      box-shadow:var(--shadow);
+    }
+    .founder-badge{
+      width:88px;height:88px;border-radius:24px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, var(--cyan), var(--lime));
+      color:#081012;
+      font-size:28px;
+      font-weight:900;
+      margin-bottom:18px;
+    }
+    .founder-card p,.bio-card p,.cta-card p{
+      color:var(--muted);
+      line-height:1.75;
+      margin-top:12px;
+    }
+    .points{
+      margin-top:18px;
+      display:grid;
+      gap:12px;
+    }
+    .point{
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--text);
+      font-size:14px;
+    }
+    .point strong{
+      color:var(--cyan);
+    }
+
+    .cta-wrap{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .form{
+      display:grid;
+      gap:14px;
+    }
+    label{
+      display:grid;
+      gap:8px;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+    }
+    input,textarea{
+      width:100%;
+      padding:14px 15px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.24);
+      color:var(--text);
+      outline:none;
+      transition:.2s ease;
+      font:inherit;
+    }
+    input:focus,textarea:focus{
+      border-color:rgba(0,240,200,.55);
+      box-shadow:0 0 0 4px rgba(0,240,200,.08);
+    }
+    textarea{min-height:140px;resize:vertical}
+    .small{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.65;
+    }
+
+    footer{
+      padding:34px 0 42px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+      margin-top:10px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr .9fr;
+      gap:24px;
+    }
+    .footer-brand{
+      color:var(--text);
+      font-size:22px;
+      font-weight:800;
+      margin-bottom:12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .footer-col h4{
+      color:var(--text);
+      margin-bottom:12px;
+      font-size:14px;
+    }
+    .footer-col a,.footer-col span{
+      display:block;
+      margin-top:8px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.65;
+    }
+    .footer-col a:hover{color:var(--cyan)}
+    .footer-bottom{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      padding-top:18px;
+      margin-top:18px;
+      border-top:1px solid rgba(255,255,255,.08);
+      font-size:13px;
+    }
+
+    .muted-note{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:10px;
+    }
+
+    @media (max-width: 1100px){
+      .hero-grid,.founder,.cta-wrap,.footer-grid{
+        grid-template-columns:1fr;
+      }
+      .process,.testimonials,.stats{
+        grid-template-columns:1fr 1fr;
+      }
+      h1{max-width:unset}
+      .nav-links{display:none}
+    }
+
+    @media (max-width: 700px){
+      .hero{
+        min-height:auto;
+        padding-top:36px;
+      }
+      .hero-grid,.process,.testimonials,.stats{
+        grid-template-columns:1fr;
+      }
+      .nav-inner{
+        gap:12px;
+        flex-wrap:wrap;
+      }
+      .btn{
+        width:100%;
+      }
+      .actions{flex-direction:column}
+      .section-head{align-items:start}
+      .panel,.card,.stat-box,.step,.founder-card,.bio-card,.cta-card,.form-card{padding:20px}
+      .footer-bottom{flex-direction:column}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="AssetRise home">
+        <span class="mark">A</span>
+        <span class="brand-word">
+          <span>AssetRise</span>
+          <small>Real estate growth systems</small>
+        </span>
+      </a>
+
+      <div class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#results">Results</a>
+        <a href="#cases">Cases</a>
+        <a href="#process">Process</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="nav-cta" href="https://wa.me/918825184471?text=Hello%2C%20I%20want%20to%20grow%20my%20real%20estate%20business%20through%20AssetRise." target="_blank" rel="noopener">
+        Chat on WhatsApp
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Growth systems for real estate businesses</div>
+          <h1>We build <span class="grad">property lead systems</span> that bring buyers consistently.</h1>
+          <p>
+            Premium websites, high-intent ads, SEO, content, and automation built around one job:
+            turning property seekers into booked site visits and serious buyers.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="https://wa.me/918825184471?text=Hello%2C%20I%20want%20to%20grow%20my%20real%20estate%20business%20through%20AssetRise." target="_blank" rel="noopener">
+              Chat on WhatsApp
+            </a>
+            <a class="btn btn-secondary" href="https://instagram.com/keshav15a_" target="_blank" rel="noopener">
+              Instagram
+            </a>
+          </div>
+
+          <div class="muted-note">Direct. Data-driven. No fluff.</div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="card-top">
+            <span class="pill"><strong>LIVE FUNNEL</strong></span>
+            <span class="pill">AssetRise Dashboard</span>
+          </div>
+
+          <div class="dash-grid">
+            <div class="metric">
+              <b>+140%</b>
+              <span>Average inquiry growth after property funnel rebuild</span>
+            </div>
+            <div class="metric">
+              <b>80+</b>
+              <span>Qualified property leads per month from targeted ads</span>
+            </div>
+          </div>
+
+          <div class="bars" aria-hidden="true">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Services</h2>
+          <p>Everything is connected into one property acquisition engine — from visibility to lead capture to follow-up.</p>
+        </div>
+
+        <div class="panel">
+          <div class="grid">
+            <article class="card">
+              <div class="icon">W</div>
+              <h3>Property Website Design</h3>
+              <p>Conversion-focused landing pages and listing sites built to make serious buyers take action.</p>
+            </article>
+
+            <article class="card">
+              <div class="icon">A</div>
+              <h3>Real Estate Ads</h3>
+              <p>Meta and Google campaigns for active buyers and investors looking for the right property.</p>
+            </article>
+
+            <article class="card">
+              <div class="icon">S</div>
+              <h3>Local SEO</h3>
+              <p>Visibility for searches like “flats in [city]”, property broker queries, and location-based intent.</p>
+            </article>
+
+            <article class="card">
+              <div class="icon">C</div>
+              <h3>Listing Content & Copywriting</h3>
+              <p>Property descriptions, ad copy, and trust content that improve response quality and clarity.</p>
+            </article>
+
+            <article class="card">
+              <div class="icon">M</div>
+              <h3>Social Media & Reels</h3>
+              <p>Instagram property showcasing, reels, updates, and visual storytelling for stronger brand presence.</p>
+            </article>
+
+            <article class="card">
+              <div class="icon">F</div>
+              <h3>Lead Automation</h3>
+              <p>WhatsApp flows, site visit reminders, and CRM systems that reduce manual work and improve follow-up.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="container">
+        <div class="section-head">
+          <h2>Results</h2>
+          <p>Measured growth is the goal: more property inquiries, more qualified leads, and more site visit bookings.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat">+140%</div>
+            <p>Growth in property inquiry volume after funnel and ad improvements.</p>
+          </div>
+          <div class="stat-box">
+            <div class="stat">80+</div>
+            <p>Qualified leads generated per month through targeted property campaigns.</p>
+          </div>
+          <div class="stat-box">
+            <div class="stat">3x</div>
+            <p>Site visit bookings from better funnels, clearer messaging, and stronger follow-up.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <div class="section-head">
+          <h2>Case Studies</h2>
+          <p>Examples of the kind of outcomes AssetRise is built to drive for real estate businesses.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card case-card">
+            <div>
+              <div class="icon">R</div>
+              <h3>Residential Builder</h3>
+              <p>50+ site visit bookings per month via WhatsApp funnel and Meta ads.</p>
+            </div>
+            <div class="result">▲ 50+ monthly site visits</div>
+          </article>
+
+          <article class="card case-card">
+            <div>
+              <div class="icon">B</div>
+              <h3>Real Estate Broker</h3>
+              <p>80+ qualified buyer leads per month via targeting, retargeting, and stronger intent filters.</p>
+            </div>
+            <div class="result">▲ 80+ qualified leads</div>
+          </article>
+
+          <article class="card case-card">
+            <div>
+              <div class="icon">C</div>
+              <h3>Commercial Developer</h3>
+              <p>3x investor inquiries via landing page, Google Ads, and automation.</p>
+            </div>
+            <div class="result">▲ 3x investor inquiries</div>
+          </article>
+
+          <article class="card case-card">
+            <div>
+              <div class="icon">A</div>
+              <h3>Independent Agent</h3>
+              <p>Top local Google Maps ranking via SEO and review system support.</p>
+            </div>
+            <div class="result">▲ Top local ranking</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>Process</h2>
+          <p>Simple, trackable execution from audit to launch to scale.</p>
+        </div>
+
+        <div class="process">
+          <article class="step">
+            <div class="num">01</div>
+            <h3>Audit</h3>
+            <p>Listings, buyer profile, traffic, and conversion gaps are reviewed first.</p>
+          </article>
+
+          <article class="step">
+            <div class="num">02</div>
+            <h3>Build Funnel</h3>
+            <p>Landing page, lead capture, tracking, and WhatsApp flow are connected.</p>
+          </article>
+
+          <article class="step">
+            <div class="num">03</div>
+            <h3>Launch Ads</h3>
+            <p>Geo-targeting, budget segmentation, creative tests, and daily checks go live.</p>
+          </article>
+
+          <article class="step">
+            <div class="num">04</div>
+            <h3>Scale</h3>
+            <p>Winning ads and sequences are optimised until the pipeline compounds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <h2>Testimonials</h2>
+          <p>Sample testimonials based on the performance targets this system is designed to achieve.</p>
+        </div>
+
+        <div class="testimonials">
+          <article class="card testimonial">
+            <div>
+              <div class="stars">★★★★★</div>
+              <blockquote>“AssetRise helped us improve our inquiry quality and made the whole process feel much more professional.”</blockquote>
+            </div>
+            <div class="author">
+              <div class="avatar">R</div>
+              <div>
+                <b>Rajesh Singhania</b>
+                <span>Residential Builder, Pune — 50+ site visits/month</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card testimonial">
+            <div>
+              <div class="stars">★★★★★</div>
+              <blockquote>“The lead flow became far clearer. We started getting stronger responses from serious buyers.”</blockquote>
+            </div>
+            <div class="author">
+              <div class="avatar">A</div>
+              <div>
+                <b>Anita Desai</b>
+                <span>Real Estate Broker, Mumbai — 80+ leads/month</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card testimonial">
+            <div>
+              <div class="stars">★★★★★</div>
+              <blockquote>“The landing page and automation setup helped us bring in far more investor interest than before.”</blockquote>
+            </div>
+            <div class="author">
+              <div class="avatar">V</div>
+              <div>
+                <b>Vikram Nair</b>
+                <span>Commercial Developer, Bangalore — 3x inquiries</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card testimonial">
+            <div>
+              <div class="stars">★★★★★</div>
+              <blockquote>“We got better local visibility and the review system helped us rank stronger in Maps.”</blockquote>
+            </div>
+            <div class="author">
+              <div class="avatar">S</div>
+              <div>
+                <b>Sneha Kulkarni</b>
+                <span>Independent Property Agent, Hyderabad — Top 3 ranking</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder">
+      <div class="container">
+        <div class="section-head">
+          <h2>Founder</h2>
+          <p>Simple strategy, clean execution, and measurable growth for property businesses.</p>
+        </div>
+
+        <div class="founder">
+          <div class="founder-card">
+            <div class="founder-badge">KM</div>
+            <h3>Keshav Mehta</h3>
+            <p>Founder of AssetRise</p>
+            <p>Builds property funnels, WhatsApp lead flows, local SEO, and social media strategy for real estate businesses. Focused on simple, trackable digital growth.</p>
+          </div>
+
+          <div class="bio-card">
+            <h3>What drives the system</h3>
+            <p>The approach is built for builders, brokers, and developers who want direct results instead of marketing noise.</p>
+
+            <div class="points">
+              <div class="point"><strong>Focus:</strong> Property lead generation and buyer funnels</div>
+              <div class="point"><strong>Style:</strong> Simple strategy with clean execution</div>
+              <div class="point"><strong>Goal:</strong> More inquiries, better site visits, more closings</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Get a free strategy call</h2>
+          <p>Share your name, property type, and the result you want. The form opens WhatsApp with a pre-filled message.</p>
+        </div>
+
+        <div class="cta-wrap">
+          <div class="cta-card">
+            <h3>AssetRise</h3>
+            <p>Revenue systems that bring property clients consistently.</p>
+            <p>We turn property attention into booked site visits and serious buyers.</p>
+
+            <div class="actions" style="margin-top:22px">
+              <a class="btn btn-primary" href="https://wa.me/918825184471?text=Hello%2C%20I%20want%20to%20grow%20my%20real%20estate%20business%20through%20AssetRise." target="_blank" rel="noopener">
+                Chat on WhatsApp
+              </a>
+              <a class="btn btn-secondary" href="https://instagram.com/keshav15a_" target="_blank" rel="noopener">
+                View Instagram
+              </a>
+            </div>
+
+            <p class="small" style="margin-top:16px">
+              WhatsApp: +91 8825184471<br />
+              Email: keshavmehta264@gmail.com<br />
+              Instagram: @keshav15a_
+            </p>
+          </div>
+
+          <div class="form-card">
+            <form id="leadForm" class="form">
+              <label>
+                Name
+                <input id="name" type="text" placeholder="Your name" required />
+              </label>
+
+              <label>
+                Property / Business Type
+                <input id="business" type="text" placeholder="Builder, broker, developer, agent..." />
+              </label>
+
+              <label>
+                Goal
+                <textarea id="goal" placeholder="More site visits, better leads, faster closings..."></textarea>
+              </label>
+
+              <button class="btn btn-primary" type="submit">Open WhatsApp</button>
+              <p class="small">This button will open a pre-filled WhatsApp message. You can edit it before sending.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <span class="mark">A</span>
+              <span>AssetRise</span>
+            </div>
+            <p>Revenue systems that bring property clients consistently.</p>
+            <p class="small" style="margin-top:10px">Direct. Data-driven. No fluff.</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Services</h4>
+            <span>Property Website Design</span>
+            <span>Real Estate Ads</span>
+            <span>Local SEO</span>
+            <span>Lead Automation</span>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="tel:+918825184471">+91 8825184471</a>
+            <a href="mailto:keshavmehta264@gmail.com">keshavmehta264@gmail.com</a>
+            <a href="https://instagram.com/keshav15a_" target="_blank" rel="noopener">@keshav15a_</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 AssetRise. All rights reserved.</span>
+          <span>Built for real estate businesses that want measurable growth.</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // WhatsApp form
+    const phone = "918825184471";
+    const form = document.getElementById("leadForm");
+
+    form?.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const business = document.getElementById("business").value.trim();
+      const goal = document.getElementById("goal").value.trim();
+
+      const message = [
+        "Hello, I want to grow my real estate business through AssetRise.",
+        `Name: ${name || "Not provided"}`,
+        `Property / Business Type: ${business || "Not provided"}`,
+        `Goal: ${goal || "Not provided"}`
+      ].join("\n");
+
+      window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    });
+
+    // Hero particle canvas
+    (function () {
+      const canvas = document.getElementById("heroCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dpr = 1;
+      let particles = [];
+      const mouse = { x: -9999, y: -9999 };
+
+      function resize() {
+        dpr = Math.max(1, window.devicePixelRatio || 1);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        init();
+      }
+
+      class Particle {
+        constructor() {
+          this.reset();
+        }
+        reset() {
+          this.x = Math.random() * w;
+          this.y = Math.random() * h;
+          this.vx = (Math.random() - 0.5) * 0.5;
+          this.vy = (Math.random() - 0.5) * 0.5;
+          this.size = 1 + Math.random() * 1.8;
+          this.alpha = 0.35 + Math.random() * 0.55;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < -20) this.x = w + 20;
+          if (this.x > w + 20) this.x = -20;
+          if (this.y < -20) this.y = h + 20;
+          if (this.y > h + 20) this.y = -20;
+
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const radius = 180;
+
+          if (dist < radius) {
+            const force = (radius - dist) / radius;
+            this.x -= dx * force * 0.008;
+            this.y -= dy * force * 0.008;
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(0,240,200,${this.alpha})`;
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function init() {
+        const count = Math.floor((w * h) / 14000);
+        particles = Array.from({ length: Math.min(110, Math.max(45, count)) }, () => new Particle());
+      }
+
+      function connect() {
+        for (let a = 0; a < particles.length; a++) {
+          for (let b = a + 1; b < particles.length; b++) {
+            const dx = particles[a].x - particles[b].x;
+            const dy = particles[a].y - particles[b].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 150) {
+              const opacity = 1 - dist / 150;
+              ctx.strokeStyle = `rgba(0,240,200,${opacity * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(particles[a].x, particles[a].y);
+              ctx.lineTo(particles[b].x, particles[b].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+
+        // subtle background fade
+        const gradient = ctx.createLinearGradient(0, 0, w, h);
+        gradient.addColorStop(0, "rgba(0,240,200,0.03)");
+        gradient.addColorStop(1, "rgba(255,79,145,0.03)");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, w, h);
+
+        particles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+        connect();
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener("mouseleave", () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      window.addEventListener("resize", resize);
+      resize();
+      animate();
+    })();
+  </script>
+</body>
+</html>
